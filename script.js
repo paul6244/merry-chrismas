@@ -9,7 +9,7 @@ I wish you joy, peace, and good moments with your family today, and a wonderful 
 
 Enjoy your Christmas 🎄
 
-From Paul`;
+`;
 
 // ---------- DOM ----------
 const intro = document.getElementById('intro');
