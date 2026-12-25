@@ -179,7 +179,6 @@ function typeLetter() {
   }
   step();
 }
-window.typeLetter = typeLetter;
 
 openBtn.addEventListener('click', () => {
   intro.classList.add('fade-out');
