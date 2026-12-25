@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️ Merry Christmas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div class="vignette"></div>
+
+<!-- Intro screen -->
+<section id="intro" class="screen">
+  <div class="intro-content">
+    <div class="tree-wrap">
+      <div class="christmas-tree">
+        <span class="star">★</span>
+        <div class="tree-layer t1"></div>
+        <div class="tree-layer t2"></div>
+        <div class="tree-layer t3"></div>
+        <div class="trunk"></div>
+      </div>
+      <div class="tree-lights">
+        <i class="bulb red" style="--x:30%;--y:45%"></i>
+        <i class="bulb gold" style="--x:55%;--y:38%"></i>
+        <i class="bulb blue" style="--x:70%;--y:52%"></i>
+        <i class="bulb gold" style="--x:25%;--y:60%"></i>
+        <i class="bulb red" style="--x:60%;--y:68%"></i>
+        <i class="bulb blue" style="--x:42%;--y:75%"></i>
+      </div>
+    </div>
+    <h1 class="main-title">Merry Christmas, <span class="her-name">Amanda</span></h1>
+    <p class="subtitle">A little Christmas wish for you ✨</p>
+    <button id="openGift" class="gift-btn">🎁 Open your gift</button>
+    <p class="hint">(It's a little something from me to you)</p>
+  </div>
+</section>
+
+<!-- Gift / letter screen -->
+<section id="letter" class="screen hidden">
+  <div class="letter-card">
+    <div class="letter-header">
+      <span class="holly">❦</span>
+      <h2>Merry Christmas, Amanda 🎄</h2>
+    </div>
+    <div class="letter-body" id="letterBody">
+      <!-- typed letter goes here -->
+    </div>
+    <div class="letter-footer">
+      <p class="signature">From Paul</p>
+    </div>
+  </div>
+  <button id="playMusic" class="music-btn" hidden>🔇 Sound off</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
