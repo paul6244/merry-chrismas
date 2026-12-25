@@ -53,6 +53,7 @@ canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
 .tree-lights { position: absolute; inset: 0; pointer-events: none; }
 .bulb { pointer-events: auto; cursor: pointer; }
 .bulb:hover { filter: brightness(1.4); transition: filter 0.2s; }
+.bulb:active { filter: brightness(1.6); transform: scale(1.1); }
 .bulb { position: absolute; left: var(--x); top: var(--y); width: 10px; height: 10px; border-radius: 50%; animation: blink 1s infinite alternate; }
 .bulb.red  { background: #ff3b3b; box-shadow: 0 0 10px #ff3b3b; animation-delay: 0s; }
 .bulb.gold { background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: .3s; }
@@ -131,6 +132,24 @@ canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
 .music-btn:hover { background: rgba(0,0,0,.65); }
 
 @media (max-width: 600px) {
-  .letter-card { padding: 2rem 1.4rem 1.5rem; }
-  .letter-body { font-size: .95rem; }
+  .screen { padding: 1.5rem 1rem; }
+  .christmas-tree { width: 100px; height: 120px; }
+  .tree-layer { border-left-width: 30px; border-right-width: 30px; border-bottom-width: 35px; }
+  .t1 { top: 8px; border-left-width: 34px; border-right-width: 34px; border-bottom-width: 32px; }
+  .t2 { top: 45px; border-left-width: 38px; border-right-width: 38px; border-bottom-width: 38px; }
+  .t3 { top: 82px; border-left-width: 42px; border-right-width: 42px; border-bottom-width: 40px; }
+  .trunk { width: 18px; height: 20px; }
+  .star { font-size: 1.5rem; top: -6px; }
+  .bulb { width: 8px; height: 8px; }
+  .main-title { font-size: 1.6rem; margin: 1rem 0 .6rem; }
+  .subtitle { font-size: .95rem; margin-bottom: 1.5rem; }
+  .gift-btn { font-size: 1rem; padding: .8rem 1.8rem; }
+  .hint { font-size: .75rem; }
+  .letter-card { padding: 1.5rem 1.2rem 1.2rem; transform: rotate(-0.5deg); }
+  .letter-card::before { width: 100px; height: 26px; }
+  .letter-header h2 { font-size: 1.1rem; margin-top: 1.2rem; }
+  .holly { font-size: 1.5rem; }
+  .letter-body { font-size: .9rem; line-height: 1.8; min-height: 200px; }
+  .signature { font-size: .9rem; }
+  .music-btn { bottom: 1rem; right: 1rem; font-size: .8rem; padding: .4rem .9rem; }
 }

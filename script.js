@@ -19,10 +19,25 @@ const openBtn = document.getElementById('openGift');
 const musicBtn = document.getElementById('playMusic');
 
 // ---------- Snow ----------
-const snow = document.getElementById('snow').getContext('2d');
-const fw = document.getElementById('fireworks').getContext('2d');
-let W = innerWidth, H = innerHeight;
-addEventListener('resize', () => { W = innerWidth; H = innerHeight; });
+const snowCanvas = document.getElementById('snow');
+const fwCanvas = document.getElementById('fireworks');
+const snow = snowCanvas.getContext('2d');
+const fw = fwCanvas.getContext('2d');
+
+function resizeCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  snowCanvas.width = window.innerWidth * dpr;
+  snowCanvas.height = window.innerHeight * dpr;
+  fwCanvas.width = window.innerWidth * dpr;
+  fwCanvas.height = window.innerHeight * dpr;
+  snow.scale(dpr, dpr);
+  fw.scale(dpr, dpr);
+  W = window.innerWidth;
+  H = window.innerHeight;
+}
+let W, H;
+resizeCanvas();
+addEventListener('resize', resizeCanvas);
 
 const flakes = Array.from({ length: 140 }, () => ({
   x: Math.random() * W, y: Math.random() * H,
@@ -143,6 +158,10 @@ musicBtn.addEventListener('click', () => {
   ensureAudio();
   musicPlaying ? stopMusic() : startMusic();
 });
+musicBtn.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  musicBtn.click();
+}, { passive: false });
 
 function typeLetter() {
   letterBody.innerHTML = '<span class="cursor"></span>';
@@ -162,8 +181,7 @@ function typeLetter() {
 }
 window.typeLetter = typeLetter;
 
-openBtn.addEventListener('click', (e) => {
-  console.log('Button clicked', e);
+openBtn.addEventListener('click', () => {
   intro.classList.add('fade-out');
   // little gift burst
   for (let i = 0; i < 5; i++) {
@@ -176,11 +194,16 @@ openBtn.addEventListener('click', (e) => {
     typeLetter();
   }, 800);
 });
+openBtn.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  openBtn.click();
+}, { passive: false });
 
 // ---------- Click tree lights for fun ----------
 const bulbs = document.querySelectorAll('.bulb');
 bulbs.forEach(bulb => {
-  bulb.addEventListener('click', () => {
+  const handleTap = (e) => {
+    e.preventDefault();
     ensureAudio();
     // Play a little sparkly chord
     const now = audioCtx.currentTime;
@@ -191,5 +214,7 @@ bulbs.forEach(bulb => {
     // Trigger a firework from the bulb
     const rect = bulb.getBoundingClientRect();
     explode(rect.left + rect.width / 2, rect.top + rect.height / 2);
-  });
+  };
+  bulb.addEventListener('click', handleTap);
+  bulb.addEventListener('touchstart', handleTap, { passive: false });
 });
